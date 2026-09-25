@@ -1,7 +1,7 @@
 # Generated with scripts/lock_requirements.py - pip --require-hashes
-# Tool: clang-format==23.1.0
+# Tool: clang-format==23.1.1
 
-clang-format==23.1.0 \
+clang-format==23.1.1 \
     --hash=sha256:0e7a424dc53bba459d4fd61ed7e108534127f7c906ea6a12548e8cbf8f07f35d \
     --hash=sha256:152d66ebaf333b920cd5a13b678976885d673cccfc647ee4e144dce97ad4b452 \
     --hash=sha256:1d484e435c9b11db2bb69a6c485eced1667e06f24ef61260511a9abc283e5f76 \
