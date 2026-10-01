@@ -107,7 +107,7 @@ repos:
       - id: shellcheck
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.38.0
+    rev: 0.38.2
     hooks:
       - id: check-github-workflows
       - id: check-github-actions
@@ -116,7 +116,7 @@ repos:
   # Enforces Conventional Commits, which is what feeds the changelog and the
   # release-please version bumps.
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.18.1
+    rev: v4.19.0
     hooks:
       - id: commitizen
         stages: [commit-msg]
