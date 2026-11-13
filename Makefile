@@ -99,9 +99,15 @@ sanitize:  ## Build and test under SANITIZE=... (default address,undefined)
 	ASAN_OPTIONS=detect_leaks=1:strict_string_checks=1:detect_stack_use_after_return=1 \
 	UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
 	TSAN_OPTIONS=halt_on_error=1 \
-		$(ros) colcon test $(colcon_events) \
+		$(ros) $(tsan_wrap) colcon test $(colcon_events) \
 			--packages-select $(PACKAGE) --ctest-args -R "^test_"
 	$(ros) colcon test-result --verbose
+
+# ThreadSanitizer aborts with "unexpected memory mapping" when the kernel
+# randomises more than 28 mmap bits (vm.mmap_rnd_bits=32 on newer runners).
+# Running the tests with ASLR off avoids that without touching a host sysctl;
+# every test binary and launched node inherits the personality.
+tsan_wrap = $(if $(findstring thread,$(SANITIZE)),setarch $(shell uname -m) -R,)
 
 .PHONY: asan
 asan:  ## Shorthand for SANITIZE=address,undefined
@@ -109,7 +115,7 @@ asan:  ## Shorthand for SANITIZE=address,undefined
 
 .PHONY: tsan
 tsan:  ## Shorthand for SANITIZE=thread
-	@echo "note: needs vm.mmap_rnd_bits=28 on a 6.x kernel"
+	@echo "note: runs the tests under setarch -R; in docker that needs --security-opt seccomp=unconfined"
 	$(MAKE) sanitize SANITIZE=thread
 
 .PHONY: memcheck

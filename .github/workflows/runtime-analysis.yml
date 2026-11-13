@@ -54,6 +54,9 @@ jobs:
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
+      # tsan runs its tests under `setarch -R` (see the Makefile), and the
+      # default docker seccomp profile refuses that personality() call.
+      options: ${{ matrix.container-options }}
     timeout-minutes: 45
     permissions:
       packages: read
@@ -66,6 +69,7 @@ jobs:
             sanitize: address,undefined
           - name: tsan
             sanitize: thread
+            container-options: --security-opt seccomp=unconfined
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:

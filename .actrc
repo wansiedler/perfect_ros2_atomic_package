@@ -15,8 +15,8 @@
 # or put them in .secrets (KEY=value per line), which .gitignore already covers.
 #
 # ThreadSanitizer refuses to start when the kernel randomises more than 28
-# address bits, which is the default on 6.x. Before running the tsan job:
-#   sudo sysctl -w vm.mmap_rnd_bits=28
+# address bits, which is the default on 6.x. The tsan job runs its tests under
+# `setarch -R` in a container with seccomp=unconfined, so no host sysctl is needed.
 -P ubuntu-latest=catthehacker/ubuntu:act-latest
 --container-architecture linux/amd64
 # act re-pulls every image on every run by default, which looks like a hang:
