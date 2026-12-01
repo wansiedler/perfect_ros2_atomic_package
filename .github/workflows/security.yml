@@ -71,7 +71,7 @@ jobs:
       - name: Set up the workspace
         uses: ./.github/actions/ros-workspace
 
-      - uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
           languages: c-cpp
           build-mode: manual
@@ -81,7 +81,7 @@ jobs:
         shell: bash
         run: make build
 
-      - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+      - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
           category: /language:c-cpp
 
@@ -130,7 +130,7 @@ jobs:
 
       - name: Publish results to the Security tab
         if: ${{ !env.ACT }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
           sarif_file: trivy-results.sarif
           category: trivy
@@ -165,7 +165,7 @@ jobs:
 
       - name: Publish results to the Security tab
         if: always() && !env.ACT
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
           sarif_file: semgrep.sarif
           category: semgrep
@@ -211,7 +211,7 @@ jobs:
 
       - name: Publish results to the Security tab
         if: always() && !env.ACT
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
           sarif_file: osv.sarif
           category: osv-scanner
@@ -232,7 +232,7 @@ jobs:
           persist-credentials: false
 
       - name: Generate an SPDX SBOM and submit the dependency snapshot
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c  # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
         with:
           path: .
           format: spdx-json
@@ -291,7 +291,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish results to the Security tab
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
           sarif_file: zizmor.sarif
           category: zizmor
