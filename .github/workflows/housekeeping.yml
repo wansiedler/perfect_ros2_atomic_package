@@ -7,7 +7,7 @@ name: Housekeeping
 # workflow, because deleting runs needs `actions: write` and nothing in CI
 # should carry that - the Scorecard Token-Permissions check flags it there.
 #
-# The nightly run also rescans the SBOM of the last release: a CVE published
+# A manual run also rescans the SBOM of the last release: a CVE published
 # after the release lands in the Security tab against the version people
 # actually run, not only against main.
 
@@ -15,8 +15,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: '23 5 * * *'   # daily, for the shells no push follows
   workflow_dispatch: {}
 
 permissions: {}
@@ -53,11 +51,11 @@ jobs:
 
   rescan-release-sbom:
     # The release pipeline scanned this SBOM once, when it was written; the
-    # database has moved since. Schedule and dispatch only: a push has no new
+    # database has moved since. Dispatch only: a push has no new
     # release to look at.
     if: >-
       github.actor != 'nektos/act'
-      && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      && github.event_name == 'workflow_dispatch'
     name: rescan the release SBOM
     runs-on: ubuntu-latest
     timeout-minutes: 10

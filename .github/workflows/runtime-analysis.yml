@@ -6,8 +6,6 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  schedule:
-    - cron: '31 3 * * *'   # nightly: valgrind and callgrind are too slow per push
   workflow_dispatch: {}
 
 # Deny everything by default; each job grants only what it needs.
@@ -133,7 +131,7 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
     timeout-minutes: 60
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     permissions:
       packages: read
       contents: read

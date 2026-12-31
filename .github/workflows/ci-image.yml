@@ -2,8 +2,8 @@
 name: CI image
 
 # Rebuilds the prebuilt workspace image. Runs only when the recipe or the
-# dependency manifest changes, plus a weekly run so that the base image and the
-# apt packages pick up security updates without a code change.
+# dependency manifest changes. Start it manually to pick up security updates of
+# the base image and the apt packages without a code change.
 on:
   push:
     branches: [main]
@@ -16,8 +16,6 @@ on:
       - .github/docker/ci.Dockerfile
       - .github/workflows/ci-image.yml
       - src/nav_utils/package.xml
-  schedule:
-    - cron: '0 4 * * 1'
   workflow_dispatch: {}
 
 permissions: {}
