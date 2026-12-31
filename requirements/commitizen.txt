@@ -1,5 +1,5 @@
 # Generated with scripts/lock_requirements.py - pip --require-hashes
-# Tool: commitizen==4.19.3
+# Tool: commitizen==4.20.0
 
 Deprecated==1.3.1 \
     --hash=sha256:597bfef186b6f60181535a29fbe44865ce137a5079f295b479886c82729d5f3f
@@ -407,8 +407,8 @@ charset-normalizer==3.5.3 \
     --hash=sha256:fd0341b9dea133d187d7c5a2cd7e21ae6449a7b68ea8c2454f9cf77def11ec1b
 colorama==0.4.6 \
     --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
-commitizen==4.19.3 \
-    --hash=sha256:d625e038cce66d92da20d24c2c366d410caca43966eba8ec036debf48fda2a68
+commitizen==4.20.0 \
+    --hash=sha256:9e14ce2a9c0d5d5c5fcbee2c02362dead296d62d2d364f956e3e02f25dfd650f
 decli==0.6.3 \
     --hash=sha256:5152347c7bb8e3114ad65db719e5709b28d7f7f45bdb709f70167925e55640f3
 packaging==26.4 \
