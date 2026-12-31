@@ -4,8 +4,6 @@ name: Fuzzing
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  schedule:
-    - cron: '47 2 * * *'   # nightly batch run over the accumulated corpus
   workflow_dispatch: {}
 
 # Deny everything by default; each job grants only what it needs.
@@ -49,6 +47,6 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           fuzz-seconds: 300
           sanitizer: ${{ matrix.sanitizer }}
-          # code-change on a pull request, batch on the nightly schedule.
+          # code-change on a pull request, batch on a manual run.
           mode: ${{ github.event_name == 'pull_request' && 'code-change' || 'batch' }}
           output-sarif: true

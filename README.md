@@ -132,7 +132,7 @@ and the rclcpp headers are consumed as they are.
 
 ## Quality gates
 
-Everything below runs on every pull request; the slow jobs also run on a schedule.
+Everything below runs on every pull request; start the slow jobs manually.
 
 | Layer | Tooling | Where |
 | --- | --- | --- |
@@ -150,8 +150,8 @@ Everything below runs on every pull request; the slow jobs also run on a schedul
 | Hardening | `-fstack-protector-strong`, `-fstack-clash-protection`, `-fcf-protection`, `_GLIBCXX_ASSERTIONS`, `_FORTIFY_SOURCE=3`, RELRO and a non-executable stack, each probed before use | build |
 | Integration | `launch_testing` drives the node over real topics | `CI` |
 | Runtime analysis | ASan + UBSan, TSan, Valgrind memcheck (XML artifacts) | `Runtime analysis` |
-| Fuzzing | ClusterFuzzLite with libFuzzer, address and undefined sanitizers, on every pull request and nightly | `Fuzzing` |
-| Profiling | Callgrind + `gprof2dot` SVG call graphs, nightly | `Runtime analysis` |
+| Fuzzing | ClusterFuzzLite with libFuzzer, address and undefined sanitizers, on every pull request, batch mode on a manual run | `Fuzzing` |
+| Profiling | Callgrind + `gprof2dot` SVG call graphs, on a manual run | `Runtime analysis` |
 | Coverage | gcov → lcov (line **and branch**) → Codecov, HTML artifact, GitHub Pages | `CI` |
 | Test results | JUnit XML artifact + Codecov test analytics (flaky test detection) | `CI` |
 | CI report | One page per run in the Actions Summary and as a pull request comment: every suite and failing case, coverage per file with uncovered line ranges and the delta against `main`, compiler warnings, the verdict of each job | `CI` |
@@ -196,7 +196,7 @@ version released; release-please maintains it, do not edit it by hand.
 | --- | --- | --- |
 | `nav_utils-x.y.z.tar.gz` | `git archive` at the tag | The sources, exactly the tagged tree |
 | `ros-jazzy-nav-utils_x.y.z-0noble_amd64.deb` | `make deb`: bloom + debhelper, inside the release image | Installs into `/opt/ros/jazzy`; `apt install ./ros-jazzy-nav-utils_*.deb` on Ubuntu 24.04 with ROS 2 Jazzy |
-| `nav_utils-x.y.z.spdx.json` | Syft | SPDX SBOM of the tree, scanned by OSV at release and nightly after |
+| `nav_utils-x.y.z.spdx.json` | Syft | SPDX SBOM of the tree, scanned by OSV at release and on a manual run |
 | `nav_utils-x.y.z.sha256sums` | `sha256sum` | Checksums of the three above |
 | `*.sigstore.json` | `cosign sign-blob` | One keyless signature bundle per asset, bound to the workflow's OIDC identity, logged in Rekor |
 | `nav_utils-x.y.z.intoto.jsonl` | `actions/attest-build-provenance` | SLSA build provenance: which workflow, at which commit, produced which bytes |
@@ -264,7 +264,7 @@ Open a run under **Actions**, scroll to *Artifacts* at the bottom of the summary
 | `ci-report-inputs` | `CI` | The lcov tracefile, the build log and the JUnit XML the `CI report` job reads; uploaded even when the tests failed |
 | `ci-metrics` | `CI` | `report.json`: the totals and per-file coverage of the run. The next run downloads the one from the last successful run on `main` and prints the deltas against it |
 | `valgrind-memcheck` | `Runtime analysis` | One memcheck XML per test binary: leaks, invalid reads and uninitialised values with a full stack. The job log prints a summary of the same data, because `--xml=yes` silences valgrind's own text output |
-| `callgrind-profiles` | `Runtime analysis`, nightly only | Callgrind output plus a rendered SVG call graph - where the time goes, per function |
+| `callgrind-profiles` | `Runtime analysis`, manual run only | Callgrind output plus a rendered SVG call graph - where the time goes, per function |
 | `nav_utils.spdx.json` | `Security` | SPDX SBOM of the workspace, ready for a Dependency-Track style tool |
 
 `coverage-html` is the one worth opening first: unzip it and open `index.html`.

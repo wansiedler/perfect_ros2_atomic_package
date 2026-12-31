@@ -104,7 +104,7 @@ use so an unsupported compiler builds without it rather than failing.
   `security-and-quality`, Semgrep, SonarCloud - on every pull request.
 - Dynamic: ASan+UBSan, TSan, Valgrind memcheck on every pull request;
   ClusterFuzzLite with libFuzzer on the controllers, on pull requests and
-  nightly.
+  on manual runs.
 - Coverage: 100 % of lines and functions, branch coverage measured with
   exception edges excluded ([why](../scripts/strip_exception_branches.py)).
 
@@ -127,7 +127,7 @@ OSV-Scanner watch.
 - **Tracked** - Dependabot proposes updates daily (actions, docker digests,
   pre-commit hooks, pip); every release ships an SPDX SBOM listing what was
   built in; OSV-Scanner and Trivy scan the tree on every pull request and
-  weekly, and the SBOM at release time.
+  every push to main, and the SBOM at release time.
 
 ### Secrets and credentials
 

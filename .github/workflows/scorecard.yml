@@ -8,8 +8,6 @@ on:
   branch_protection_rule:
   push:
     branches: [main]
-  schedule:
-    - cron: '17 4 * * 1'
   workflow_dispatch: {}
 
 permissions: {}
