@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/wansiedler/perfect_ros2_atomic_package/compare/nav_utils-v1.0.2...nav_utils-v1.0.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* relock the Python tool requirements with correct hashes ([#104](https://github.com/wansiedler/perfect_ros2_atomic_package/issues/104)) ([a98dee7](https://github.com/wansiedler/perfect_ros2_atomic_package/commit/a98dee766e9cbf74df88d672dddb7a2861f59aab))
+
 ## [1.0.2](https://github.com/wansiedler/perfect_ros2_atomic_package/compare/nav_utils-v1.0.1...nav_utils-v1.0.2) (2026-09-09)
 
 
