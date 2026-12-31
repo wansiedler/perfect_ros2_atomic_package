@@ -22,8 +22,8 @@ import tempfile
 import urllib.request
 
 TOOLS = {
-    "commitizen": "commitizen==4.18.0",
-    "clang-format": "clang-format==23.1.0",
+    "commitizen": "commitizen==4.19.3",
+    "clang-format": "clang-format==23.1.3",
     "gprof2dot": "gprof2dot==2025.4.14",
 }
 
