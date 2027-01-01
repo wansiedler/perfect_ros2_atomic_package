@@ -6,7 +6,7 @@
 # root by design - the tooling writes to $SRC and $OUT - and it compiles and
 # exits rather than running as a service. NOSONAR
 # Pinned by digest, for the same reason as the CI image: v1 is a moving tag.
-FROM gcr.io/oss-fuzz-base/base-builder:v1@sha256:1f9cf74bc3d7029b528494542f9d9851b256dceed38d3f420989434dc5ae0760
+FROM gcr.io/oss-fuzz-base/base-builder:v1@sha256:1adb339640ec21628528c1c83cb714059762cc8e678415aa6b0e8f2129b66501
 
 # Only what the targets need. A recursive copy of the whole workspace would pull
 # in .git and anything else lying around the checkout.
